@@ -4,8 +4,9 @@ Site do **Studio Anila Silva**, estúdio de pilates em Taboão da Serra/SP.
 Arquivo único: o `index.html` já vem com logo, fotos, textos e animações
 embutidos — não precisa de pasta de imagens nem de build.
 
-- WhatsApp: +55 11 9471-1797
+- WhatsApp: +55 11 94571-1797
 - E-mail: anila_silva@hotmail.com
+- Instagram: [@anilapilates](https://www.instagram.com/anilapilates)
 - Horário: segunda a sexta, das 07h às 19h · sábado, das 07h às 12h
 - Turmas de no máximo 4 alunos por aula
 
