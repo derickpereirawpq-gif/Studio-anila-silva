@@ -1,53 +1,35 @@
-# Studio Anila Silva — Pilates
+# Bruno Cipeli • Pleno Yoga
 
-Site do **Studio Anila Silva**, estúdio de pilates em Taboão da Serra/SP.
-Arquivo único: o `index.html` já vem com logo, fotos, textos e animações
-embutidos — não precisa de pasta de imagens nem de build.
+Site da **Bruno Cipeli • Pleno Yoga** — Yoga, Permacultura e Vida simples.
 
-- WhatsApp: +55 11 94571-1797
-- E-mail: anila_silva@hotmail.com
-- Instagram: [@anilapilates](https://www.instagram.com/anilapilates)
-- Horário: segunda a sexta, das 07h às 19h · sábado, das 07h às 12h
-- Turmas de no máximo 4 alunos por aula
+- Instagram: [@brunocipeli.plenoyoga](https://www.instagram.com/brunocipeli.plenoyoga)
+- WhatsApp: [+55 11 94347-5473](https://wa.me/5511943475473)
 
-## Arquivos
+O site é um arquivo único (`index.html`), com as fotos embutidas. Não precisa de build.
 
-| Arquivo       | Para que serve                                              |
-| ------------- | ----------------------------------------------------------- |
-| `index.html`  | O site completo (HTML, CSS, JS, fotos e logo embutidos)     |
-| `vercel.json` | Configuração da Vercel (URLs limpas e cabeçalhos de segurança) |
-| `README.md`   | Este passo a passo                                          |
+## Como colocar no ar
 
-## 1. Subir no GitHub
+### 1. Criar o repositório no GitHub
 
-1. Entre em [github.com](https://github.com) e clique em **New repository**
-   (botão verde ou o **+** no canto superior direito → *New repository*).
-2. Dê um nome, por exemplo `studio-anila-silva`, deixe **Public** e clique em
-   **Create repository** (não marque "Add a README" — já tem um aqui).
-3. Na página do repositório novo, clique em **uploading an existing file**
-   (ou **Add file → Upload files**).
-4. Arraste os três arquivos (`index.html`, `README.md`, `vercel.json`) para a
-   área de upload e clique em **Commit changes**.
+1. Entre no [GitHub](https://github.com) e clique em **New repository** (novo repositório).
+2. Dê um nome, por exemplo `pleno-yoga`, e clique em **Create repository**.
+3. Na página do repositório, clique em **uploading an existing file** (ou **Add file → Upload files**).
+4. Suba estes **3 arquivos**:
+   - `index.html`
+   - `README.md`
+   - `vercel.json`
+5. Clique em **Commit changes**.
 
-Pronto: os arquivos ficam na raiz do repositório.
+### 2. Hospedar na Vercel
 
-## 2. Hospedar na Vercel
+1. Entre na [Vercel](https://vercel.com) e clique em **Add New → Project**.
+2. Escolha o repositório `pleno-yoga` que você acabou de criar e clique em **Import**.
+3. Em **Framework Preset**, escolha **Other**.
+4. Não mexa em build: deixe **Build Command** e **Output Directory** vazios.
+5. Clique em **Deploy**.
 
-1. Entre em [vercel.com](https://vercel.com) e faça login com a conta do
-   GitHub (**Continue with GitHub**).
-2. Clique em **Add New… → Project**.
-3. Na lista de repositórios, ache `studio-anila-silva` e clique em **Import**.
-   (Se não aparecer, clique em *Adjust GitHub App Permissions* e libere o
-   acesso ao repositório.)
-4. Não mude nada nas configurações: Framework Preset fica **Other**, sem
-   comando de build e sem pasta de saída — o `index.html` da raiz é servido
-   direto, e o `vercel.json` já cuida do resto.
-5. Clique em **Deploy** e aguarde alguns segundos.
-6. A Vercel mostra o link do site no ar, algo como
-   `https://studio-anila-silva.vercel.app`.
+Pronto: a Vercel gera o link do site (algo como `pleno-yoga.vercel.app`).
 
-## Atualizar o site depois
+## Como atualizar depois
 
-É só subir um `index.html` novo no GitHub (mesmo caminho do passo 1, item 3–4,
-substituindo o antigo). A Vercel detecta a mudança e publica a versão nova
-automaticamente em poucos segundos.
+Edite o `index.html`, suba a nova versão no GitHub (substituindo o arquivo) e a Vercel atualiza o site sozinha em poucos segundos.
