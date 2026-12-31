@@ -1,53 +1,85 @@
-# Studio Anila Silva — Pilates
+# Craft Makers — hospedar no GitHub + Vercel
 
-Site do **Studio Anila Silva**, estúdio de pilates em Taboão da Serra/SP.
-Arquivo único: o `index.html` já vem com logo, fotos, textos e animações
-embutidos — não precisa de pasta de imagens nem de build.
+Sistema gerador de sites da Craft Makers. Entrada **só com Google**
+(sem campo de e-mail); depois do Google, a pessoa completa só
+**nome e senha**. Teste grátis de 5 sites; assinatura de
+**R$ 34,75/mês** no Pix, liberada manualmente por 30 dias.
 
-- WhatsApp: +55 11 94571-1797
-- E-mail: anila_silva@hotmail.com
-- Instagram: [@anilapilates](https://www.instagram.com/anilapilates)
-- Horário: segunda a sexta, das 07h às 19h · sábado, das 07h às 12h
-- Turmas de no máximo 4 alunos por aula
+## O que subir
 
-## Arquivos
+Suba **tudo que está nesta pasta** para o repositório do GitHub —
+não é só o `index.html`. O sistema precisa de todos estes arquivos:
 
-| Arquivo       | Para que serve                                              |
-| ------------- | ----------------------------------------------------------- |
-| `index.html`  | O site completo (HTML, CSS, JS, fotos e logo embutidos)     |
-| `vercel.json` | Configuração da Vercel (URLs limpas e cabeçalhos de segurança) |
-| `README.md`   | Este passo a passo                                          |
+- `index.html` — a página inicial (na raiz, é ela que abre)
+- `app.js`, `styles.css`, `templates.js`, `templates-gallery.js`,
+  `fotos-realistas.js`, `galeria-cerebro.js`, `referencias-cerebro.js`
+  e os cérebros (`cerebro-*.js`) — o sistema em si
+- `cartazes/` e `fotos/` — as fotos da galeria e dos nichos
+- `api/` — o servidor (login, assinatura, gerar/baixar site, chat)
+- `vercel.json` — a configuração da Vercel
+- `package.json` — diz que é Node (sem instalar nada)
+- `supabase/schema.sql` — o banco (não vai pra Vercel, é pra rodar
+  no Supabase, passo 3)
+- `.env.example` — só os **nomes** das chaves, sem nenhum segredo
 
-## 1. Subir no GitHub
+Nunca suba um arquivo `.env` com valores de verdade.
 
-1. Entre em [github.com](https://github.com) e clique em **New repository**
-   (botão verde ou o **+** no canto superior direito → *New repository*).
-2. Dê um nome, por exemplo `studio-anila-silva`, deixe **Public** e clique em
-   **Create repository** (não marque "Add a README" — já tem um aqui).
-3. Na página do repositório novo, clique em **uploading an existing file**
-   (ou **Add file → Upload files**).
-4. Arraste os três arquivos (`index.html`, `README.md`, `vercel.json`) para a
-   área de upload e clique em **Commit changes**.
+## Passo a passo
 
-Pronto: os arquivos ficam na raiz do repositório.
+### 1. GitHub
+Crie um repositório novo (ex.: `craft-makers`) e suba todos os
+arquivos desta pasta, mantendo as pastas `api/`, `cartazes/`,
+`fotos/` e `supabase/` do jeito que estão.
 
-## 2. Hospedar na Vercel
+### 2. Vercel
+Em vercel.com → **Add New → Project** → importe o repositório.
+Framework: **Other**. Não precisa de comando de build nem de
+pasta de saída — o `index.html` já está na raiz e a pasta `api/`
+vira o servidor sozinha. Clique em **Deploy**.
 
-1. Entre em [vercel.com](https://vercel.com) e faça login com a conta do
-   GitHub (**Continue with GitHub**).
-2. Clique em **Add New… → Project**.
-3. Na lista de repositórios, ache `studio-anila-silva` e clique em **Import**.
-   (Se não aparecer, clique em *Adjust GitHub App Permissions* e libere o
-   acesso ao repositório.)
-4. Não mude nada nas configurações: Framework Preset fica **Other**, sem
-   comando de build e sem pasta de saída — o `index.html` da raiz é servido
-   direto, e o `vercel.json` já cuida do resto.
-5. Clique em **Deploy** e aguarde alguns segundos.
-6. A Vercel mostra o link do site no ar, algo como
-   `https://studio-anila-silva.vercel.app`.
+### 3. Supabase (banco + login Google)
+1. No projeto **gerador-de-sites** do Supabase, abra **SQL Editor**,
+   cole todo o conteúdo de `supabase/schema.sql` e clique em **Run**
+   (pode rodar de novo sem apagar nada).
+2. Em **Authentication → Providers**, deixe **Google ligado**.
+3. Depois do primeiro deploy, pegue o endereço que a Vercel te deu
+   (ex.: `https://craft-makers.vercel.app`) e cadastre em
+   **Authentication → URL Configuration**:
+   - **Site URL**: esse endereço
+   - **Redirect URLs**: esse endereço + `/**`
+     (ex.: `https://craft-makers.vercel.app/**`)
+   
+   É isso que faz a volta do login Google cair na Craft Makers
+   em vez de cair em `localhost`.
+4. Enquanto o app do Google estiver em **modo de teste**, só a sua
+   conta entra pelo Google. Para cliente entrar, publique o app no
+   Google Cloud (tela de consentimento → publicar).
 
-## Atualizar o site depois
+### 4. Chaves na Vercel (Environment Variables)
+Em **Settings → Environment Variables** do projeto na Vercel,
+cadastre os nomes que estão no `.env.example`, com os valores de
+verdade (eles ficam só na Vercel, nunca no código):
 
-É só subir um `index.html` novo no GitHub (mesmo caminho do passo 1, item 3–4,
-substituindo o antigo). A Vercel detecta a mudança e publica a versão nova
-automaticamente em poucos segundos.
+- `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
+  (Supabase → Project Settings → API)
+- `ADMIN_EMAIL` — seu e-mail, é o que te reconhece como dono
+  (nunca aparece pra ninguém na tela)
+- `VERCEL_TOKEN` — só se for usar o botão de hospedar site do
+  cliente direto da Craft
+- `AI_API_KEY` (opcional) — chat com IA entendendo pedido livre;
+  sem ela, o chat usa os comandos básicos
+
+Depois de cadastrar, faça **Redeploy** na Vercel pra valer.
+
+### 5. Testar
+Abra o endereço da Vercel: tem que abrir direto na página inicial
+com **Criar conta** e **Testar grátis** (sem pedir e-mail antes).
+Apertando em um dos dois, aparece só **Entrar com Google**.
+Entrando com a sua conta, você cai direto no seu painel.
+
+## Atualizações depois
+
+Quando a Heloísa fizer uma atualização, ela te entrega os arquivos
+novos: é só substituir no GitHub que a Vercel publica sozinha no
+**mesmo endereço** — o login do Google continua funcionando, sem
+precisar mexer em nada.
